@@ -1,0 +1,41 @@
+//KC03IEBJ JOB CLASS=A,MSGCLASS=O,MSGLEVEL=(1,1),NOTIFY=&SYSUID,
+//             TIME=(,5)
+//************************************
+//* EJEMPLO EJECUCION JOB BATCH      *
+//************************************
+//*
+//STEP1    EXEC PGM=IDCAMS,COND=(8,LT)
+//SYSPRINT DD SYSOUT=*
+//SYSIN    DD *
+     DELETE   KC03IEB.ARCHIVOS.CLI.SORT
+     DELETE   KC03IEB.CURSOS.LISTADO
+     SET MAXCC=00
+//*
+//*********************************
+//*     SORT POR CLIS-TIPO        *
+//*********************************
+//STEP2     EXEC PGM=SORT,COND=EVEN
+//SYSOUT    DD SYSOUT=*
+//SORTIN    DD DSN=KC03IEB.ARCHIVOS.CLIENTE2,DISP=SHR
+//SORTOUT   DD DSN=KC03IEB.ARCHIVOS.CLI.SORT,DISP=(,CATLG),
+//          UNIT=SYSDA,VOL=SER=ZASWO1,
+//          DCB=(LRECL=50,BLKSIZE=5000,RECFM=FB),
+//          SPACE=(TRK,(1,1),RLSE)
+//SYSIN     DD *
+ SORT       FORMAT=BI,FIELDS=(16,2,A)
+//*
+//************************************
+//* EJECUCION PROGRAMA PGMCORTE      *
+//************************************
+//STEP4    EXEC PGM=PGMIMIEB
+//STEPLIB  DD DSN=KC03IEB.CURSOS.PGMLIB,DISP=SHR
+//DDFILE1  DD DSN=KC03IEB.ARCHIVOS.CLI.SORT,DISP=SHR
+//DDLISTA  DD DSN=KC03IEB.CURSOS.LISTADO,DISP=(,CATLG),
+//          UNIT=SYSDA,VOL=SER=ZASWO1,
+//          DCB=(LRECL=133,BLKSIZE=13300,RECFM=FBA),
+//          SPACE=(TRK,(1,1),RLSE)
+//SYSOUT   DD SYSOUT=*
+//SYSUDUMP DD SYSOUT=*
+//SYSIN    DD SYSOUT=*
+//*
+//
