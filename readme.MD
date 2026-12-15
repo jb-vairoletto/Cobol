@@ -14,10 +14,6 @@ Soy Rodrigo Méndez. Este repositorio reúne los ejercicios prácticos del curso
 
 DCLGEN, DDL de las tablas, datos de prueba, mapa simbólico y load modules, porque terminó mi acceso al entorno. Por eso el código no se recompila tal cual.
 
-## Certificado
-
-![Certificado de Aprobación](assets/Rodrigo_Mendez-Certificado_Formación_COBOL.jpg)
-
 ## 🎓 Certificación
 
 Este repositorio contiene los ejercicios prácticos realizados para la aprobación del curso de **Programación Mainframe (COBOL/CICS/DB2)**.
